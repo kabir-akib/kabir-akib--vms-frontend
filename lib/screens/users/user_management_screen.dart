@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../models/user.dart';
 import '../../services/auth_service.dart';
 import '../../services/user_service.dart';
 import '../../theme/app_colors.dart';
@@ -104,6 +105,135 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
     );
   }
 
+  void _showEditUserDialog(User user) {
+    final formKey = GlobalKey<FormState>();
+    String name = user.name;
+    String email = user.email;
+    String password = '';
+    String role = user.role.toUpperCase() == 'ADMIN' ? 'ADMIN' : 'EMPLOYEE';
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Edit User'),
+        content: Form(
+          key: formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextFormField(
+                  initialValue: name,
+                  decoration: const InputDecoration(labelText: 'Name'),
+                  validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  onSaved: (v) => name = v!.trim(),
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  initialValue: email,
+                  decoration: const InputDecoration(labelText: 'Email'),
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+                  onSaved: (v) => email = v!.trim(),
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  decoration: const InputDecoration(
+                    labelText: 'New Password (optional)',
+                    hintText: 'Leave blank to keep current password',
+                  ),
+                  obscureText: true,
+                  validator: (v) {
+                    if (v != null && v.isNotEmpty && v.length < 8) {
+                      return 'Min 8 chars';
+                    }
+                    return null;
+                  },
+                  onSaved: (v) => password = v ?? '',
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: role,
+                  decoration: const InputDecoration(labelText: 'Role'),
+                  items: const [
+                    DropdownMenuItem(value: 'ADMIN', child: Text('ADMIN')),
+                    DropdownMenuItem(value: 'EMPLOYEE', child: Text('EMPLOYEE')),
+                  ],
+                  onChanged: (v) => role = v ?? 'EMPLOYEE',
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          ElevatedButton(
+            onPressed: () async {
+              if (formKey.currentState?.validate() ?? false) {
+                formKey.currentState?.save();
+                Navigator.pop(ctx);
+                try {
+                  await _userService.updateUser(
+                    id: user.id,
+                    name: name,
+                    email: email,
+                    role: role,
+                    password: password,
+                  );
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('User updated successfully')),
+                  );
+                } catch (e) {
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Failed to update user: $e')),
+                  );
+                }
+              }
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmDeleteUser(User user) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete User'),
+        content: Text('Are you sure you want to delete "${user.name}" (${user.email})?'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.error,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () async {
+              Navigator.pop(ctx);
+              try {
+                await _userService.deleteUser(user.id);
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('User deleted successfully')),
+                );
+              } catch (e) {
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Failed to delete user: $e')),
+                );
+              }
+            },
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -199,6 +329,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
             DataColumn(label: Text('ROLE')),
             DataColumn(label: Text('STATUS')),
             DataColumn(label: Text('CREATED')),
+            DataColumn(label: Text('ACTIONS')),
           ],
           rows: users.map((u) {
             final created = u.createdAt != null
@@ -210,6 +341,23 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
               DataCell(_buildRoleBadge(u.role)),
               DataCell(_buildStatusBadge(u.status)),
               DataCell(Text(created)),
+              DataCell(
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      tooltip: 'Edit User',
+                      icon: Icon(Icons.edit_outlined, size: 18, color: AppColors.primaryAction),
+                      onPressed: () => _showEditUserDialog(u),
+                    ),
+                    IconButton(
+                      tooltip: 'Delete User',
+                      icon: Icon(Icons.delete_outline, size: 18, color: AppColors.error),
+                      onPressed: () => _confirmDeleteUser(u),
+                    ),
+                  ],
+                ),
+              ),
             ]);
           }).toList(),
         ),

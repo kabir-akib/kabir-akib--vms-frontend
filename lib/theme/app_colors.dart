@@ -88,14 +88,14 @@ class AppColors {
         surface = const Color(0xFFFFFFFF);
         surfaceVariant = const Color(0xFFE9EEF4);
         surfaceHighlight = const Color(0xFFF1F5F9);
-        border = const Color(0xFFD6DEE8);
-        borderStrong = const Color(0xFFB4C1D0);
+        border = const Color(0xFFCBD5E1);
+        borderStrong = const Color(0xFF94A3B8);
         divider = const Color(0xFFE2E8F0);
-        textPrimary = const Color(0xFF18222D);
-        textSecondary = const Color(0xFF4F5E6E);
-        textMuted = const Color(0xFF7B8A99);
-        textLight = const Color(0xFF18222D);
-        textLightSecondary = const Color(0xFF4F5E6E);
+        textPrimary = const Color(0xFF111827);
+        textSecondary = const Color(0xFF3E4C5B);
+        textMuted = const Color(0xFF5C6B7A);
+        textLight = const Color(0xFF111827);
+        textLightSecondary = const Color(0xFF3E4C5B);
         break;
 
       case AppThemeMode.night:

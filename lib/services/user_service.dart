@@ -74,6 +74,36 @@ class UserService extends ChangeNotifier {
     return created;
   }
 
+  /// Updates an existing user via `PUT /api/v1/users/{id}`.
+  /// Password is optional and only sent if non-empty.
+  Future<User> updateUser({
+    required String id,
+    required String name,
+    required String email,
+    required String role,
+    String? password,
+  }) async {
+    final payload = <String, dynamic>{
+      'name': name,
+      'email': email,
+      'role': role,
+    };
+    if (password != null && password.trim().isNotEmpty) {
+      payload['password'] = password.trim();
+    }
+
+    final data = await _client.put('${AppConfig.usersEndpoint}/$id', body: payload);
+    final updated = User.fromJson(data as Map<String, dynamic>);
+    await loadUsers(showLoading: false);
+    return updated;
+  }
+
+  /// Deletes a user via `DELETE /api/v1/users/{id}`.
+  Future<void> deleteUser(String id) async {
+    await _client.delete('${AppConfig.usersEndpoint}/$id');
+    await loadUsers(showLoading: false);
+  }
+
   void clearSessionData() {
     _users = [];
     _isLoading = false;
