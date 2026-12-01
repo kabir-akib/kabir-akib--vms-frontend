@@ -205,7 +205,7 @@ class AppTheme {
           if (states.contains(WidgetState.selected)) {
             return AppColors.primaryAction;
           }
-          return Colors.white;
+          return AppColors.surface;
         }),
         side: BorderSide(color: AppColors.borderStrong, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
@@ -223,6 +223,22 @@ class AppTheme {
         unselectedLabelColor: AppColors.textSecondary,
         indicatorColor: AppColors.primaryAction,
         indicatorSize: TabBarIndicatorSize.tab,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: AppColors.border),
+        ),
+        textStyle: TextStyle(color: AppColors.textPrimary, fontSize: 14),
+      ),
+      dropdownMenuTheme: DropdownMenuThemeData(
+        menuStyle: MenuStyle(
+          backgroundColor: WidgetStatePropertyAll(AppColors.surface),
+          surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+          side: WidgetStatePropertyAll(BorderSide(color: AppColors.border)),
+        ),
       ),
       iconTheme: IconThemeData(color: AppColors.textSecondary),
     );

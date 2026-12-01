@@ -139,10 +139,12 @@ class AuthService extends ChangeNotifier {
   Future<void> logout() async {
     try {
       if (_apiClient.authToken != null && _apiClient.authToken!.isNotEmpty) {
-        await _apiClient.post(AppConfig.logoutEndpoint);
+        await _apiClient
+            .post(AppConfig.logoutEndpoint)
+            .timeout(const Duration(seconds: 2));
       }
     } catch (_) {
-      // Always clear local session even if server revocation fails or token already expired.
+      // Always clear local session even if server revocation fails or times out.
     } finally {
       await _clearSessionAndStorage();
       notifyListeners();

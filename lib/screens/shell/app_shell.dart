@@ -108,16 +108,19 @@ class _AppShellState extends State<AppShell> {
           OutlinedButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error, foregroundColor: Colors.white),
-            onPressed: () async {
+            onPressed: () {
               Navigator.pop(ctx);
-              await _authService.logout();
               _vehicleService.clearSessionData();
               _dashboardService.clearSessionData();
               _driverService.clearSessionData();
               _documentService.clearSessionData();
               _userService.clearSessionData();
-              if (!mounted) return;
-              Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route) => false);
+              _authService.logout();
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                AppRoutes.login,
+                (route) => false,
+              );
             },
             child: const Text('Sign Out'),
           ),
@@ -128,6 +131,19 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_authService.isAuthenticated) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            AppRoutes.login,
+            (route) => false,
+          );
+        }
+      });
+      return const Scaffold(body: SizedBox.shrink());
+    }
+
     final isDesktop = Responsive.isDesktop(context);
     final navItems = _navItems;
     final screens = _screens;

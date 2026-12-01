@@ -4,7 +4,6 @@ import '../../services/api_exception.dart';
 import '../../services/auth_service.dart';
 import '../../services/health_service.dart';
 import '../../theme/app_colors.dart';
-import '../../theme/theme_controller.dart';
 import '../../widgets/blueprint_vehicles_painter.dart';
 
 enum _BackendState { connecting, wakingUp, ready, unavailable }
@@ -165,22 +164,26 @@ class _LoginScreenState extends State<LoginScreen> {
     return exception.userMessage;
   }
 
+  // Fixed Navy Blue palette for Login Page
+  static const Color _navyDeep = Color(0xFF172633);
+  static const Color _navySteel = Color(0xFF243746);
+  static const Color _navyCard = Color(0xFF1A2B3A);
+  static const Color _navyInput = Color(0xFF13202B);
+  static const Color _navyBorder = Color(0xFF2E4557);
+  static const Color _teal = Color(0xFF168C91);
+  static const Color _tealHover = Color(0xFF1E9FA5);
+  static const Color _offWhite = Color(0xFFF3F6F8);
+  static const Color _mutedText = Color(0xFFA5B7C6);
+
   @override
   Widget build(BuildContext context) {
-    final mode = ThemeController.instance.currentMode;
-    final isDay = mode == AppThemeMode.day;
-
-    // Blueprint canvas background adapts to active theme
-    final canvasStart = isDay ? const Color(0xFF1A2B3C) : AppColors.deepNavy;
-    final canvasEnd = isDay ? const Color(0xFF243B52) : AppColors.steelBlue;
-
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [canvasStart, canvasEnd],
+            colors: [_navyDeep, _navySteel],
           ),
         ),
         child: SafeArea(
@@ -188,130 +191,51 @@ class _LoginScreenState extends State<LoginScreen> {
             builder: (context, constraints) {
               final isDesktop = constraints.maxWidth >= 960;
 
-              return Column(
-                children: [
-                  // Top bar with Theme Selector
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isDesktop ? 36 : 16,
-                      vertical: 14,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
+              if (isDesktop) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 28,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        flex: 11,
+                        child: _buildBlueprintHero(isCompact: false),
+                      ),
+                      const SizedBox(width: 36),
+                      SizedBox(
+                        width: 440,
+                        child: SingleChildScrollView(
+                          child: _buildLoginCard(),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              return SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _buildThemeSelectorBar(),
+                        _buildBlueprintHero(isCompact: true),
+                        const SizedBox(height: 20),
+                        _buildLoginCard(),
                       ],
                     ),
                   ),
-
-                  // Main Content
-                  Expanded(
-                    child: isDesktop
-                        ? Padding(
-                            padding: const EdgeInsets.fromLTRB(40, 0, 40, 28),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Expanded(
-                                  flex: 11,
-                                  child: _buildBlueprintHero(isCompact: false),
-                                ),
-                                const SizedBox(width: 36),
-                                SizedBox(
-                                  width: 440,
-                                  child: SingleChildScrollView(
-                                    child: _buildLoginCard(),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          )
-                        : SingleChildScrollView(
-                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                            child: Center(
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 480),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    _buildBlueprintHero(isCompact: true),
-                                    const SizedBox(height: 20),
-                                    _buildLoginCard(),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                  ),
-                ],
+                ),
               );
             },
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildThemeSelectorBar() {
-    final current = ThemeController.instance.currentMode;
-    return Wrap(
-      spacing: 6,
-      runSpacing: 6,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Icon(
-          Icons.palette_outlined,
-          size: 16,
-          color: AppColors.textLightSecondary,
-        ),
-        const SizedBox(width: 2),
-        for (final mode in AppThemeMode.values)
-          InkWell(
-            onTap: () => ThemeController.instance.setTheme(mode),
-            borderRadius: BorderRadius.circular(18),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: current == mode
-                    ? AppColors.primaryAction.withValues(alpha: 0.25)
-                    : Colors.white.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: current == mode
-                      ? AppColors.primaryAction
-                      : Colors.white.withValues(alpha: 0.18),
-                  width: current == mode ? 1.4 : 1,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    mode.icon,
-                    size: 13,
-                    color: current == mode
-                        ? AppColors.primaryActionHover
-                        : AppColors.textLightSecondary,
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    mode.label.replaceAll(' Mode', ''),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight:
-                          current == mode ? FontWeight.w700 : FontWeight.w500,
-                      color: current == mode
-                          ? Colors.white
-                          : AppColors.textLightSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
     );
   }
 
@@ -518,17 +442,26 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildLoginCard() {
+    final inputBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: const BorderSide(color: _navyBorder),
+    );
+    final focusedBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: const BorderSide(color: _tealHover, width: 1.6),
+    );
+
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: _navyCard,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: AppColors.primaryAction.withValues(alpha: 0.4),
+          color: _teal.withValues(alpha: 0.45),
           width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.28),
+            color: Colors.black.withValues(alpha: 0.36),
             offset: const Offset(0, 12),
             blurRadius: 32,
             spreadRadius: -4,
@@ -542,9 +475,9 @@ class _LoginScreenState extends State<LoginScreen> {
           // Automotive Header Banner
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 22),
-            decoration: BoxDecoration(
-              color: AppColors.deepNavy,
-              borderRadius: const BorderRadius.vertical(
+            decoration: const BoxDecoration(
+              color: _navySteel,
+              borderRadius: BorderRadius.vertical(
                 top: Radius.circular(15),
               ),
             ),
@@ -553,49 +486,49 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.steelBlue,
+                    color: _navyDeep,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppColors.darkBorder),
+                    border: Border.all(color: _navyBorder),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.local_shipping_outlined,
-                    color: AppColors.primaryActionHover,
+                    color: _tealHover,
                     size: 24,
                   ),
                 ),
                 const SizedBox(width: 14),
-                Expanded(
+                const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          const Text(
+                          Text(
                             'STARK GROUP',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0.6,
-                              color: Colors.white,
+                              color: _offWhite,
                             ),
                           ),
-                          const SizedBox(width: 6),
+                          SizedBox(width: 6),
                           Text(
                             'VMS',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.primaryActionHover,
+                              color: _tealHover,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 2),
+                      SizedBox(height: 2),
                       Text(
                         'Vehicle Management System',
                         style: TextStyle(
                           fontSize: 11,
-                          color: AppColors.textLightSecondary,
+                          color: _mutedText,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -614,21 +547,21 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
+                  const Text(
                     'Sign In to Your Account',
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimary,
+                      color: _offWhite,
                       letterSpacing: -0.3,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
+                  const Text(
                     'Access your fleet management dashboard',
                     style: TextStyle(
                       fontSize: 13,
-                      color: AppColors.textSecondary,
+                      color: _mutedText,
                     ),
                   ),
                   const SizedBox(height: 22),
@@ -638,10 +571,24 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(
+                    style: const TextStyle(color: _offWhite, fontSize: 14),
+                    decoration: InputDecoration(
                       labelText: 'Email Address',
                       hintText: 'admin@starkgroup.com',
-                      prefixIcon: Icon(Icons.email_outlined, size: 20),
+                      labelStyle: const TextStyle(color: _mutedText),
+                      hintStyle: TextStyle(
+                        color: _mutedText.withValues(alpha: 0.55),
+                      ),
+                      filled: true,
+                      fillColor: _navyInput,
+                      border: inputBorder,
+                      enabledBorder: inputBorder,
+                      focusedBorder: focusedBorder,
+                      prefixIcon: const Icon(
+                        Icons.email_outlined,
+                        size: 20,
+                        color: _tealHover,
+                      ),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
@@ -660,16 +607,31 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _passwordController,
                     obscureText: _obscurePassword,
                     textInputAction: TextInputAction.done,
+                    style: const TextStyle(color: _offWhite, fontSize: 14),
                     decoration: InputDecoration(
                       labelText: 'Password',
                       hintText: 'Enter your password',
-                      prefixIcon: const Icon(Icons.lock_outline, size: 20),
+                      labelStyle: const TextStyle(color: _mutedText),
+                      hintStyle: TextStyle(
+                        color: _mutedText.withValues(alpha: 0.55),
+                      ),
+                      filled: true,
+                      fillColor: _navyInput,
+                      border: inputBorder,
+                      enabledBorder: inputBorder,
+                      focusedBorder: focusedBorder,
+                      prefixIcon: const Icon(
+                        Icons.lock_outline,
+                        size: 20,
+                        color: _tealHover,
+                      ),
                       suffixIcon: IconButton(
                         icon: Icon(
                           _obscurePassword
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
                           size: 20,
+                          color: _mutedText,
                         ),
                         onPressed: () {
                           setState(() {
@@ -696,19 +658,20 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: 24,
                         child: Checkbox(
                           value: _rememberMe,
-                          activeColor: AppColors.primaryAction,
+                          activeColor: _teal,
+                          side: const BorderSide(color: _navyBorder),
                           onChanged: (val) {
                             setState(() => _rememberMe = val ?? false);
                           },
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Expanded(
+                      const Expanded(
                         child: Text(
                           'Remember session on this device',
                           style: TextStyle(
                             fontSize: 13,
-                            color: AppColors.textSecondary,
+                            color: _mutedText,
                           ),
                         ),
                       ),
@@ -753,8 +716,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Sign In Button
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryAction,
+                      backgroundColor: _teal,
                       foregroundColor: Colors.white,
+                      disabledBackgroundColor: _navySteel,
+                      disabledForegroundColor: _mutedText,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
