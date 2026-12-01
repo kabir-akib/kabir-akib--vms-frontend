@@ -123,21 +123,21 @@ class AppColors {
         primaryAction = const Color(0xFF6E56CF);
         primaryActionHover = const Color(0xFF7E67DB);
         primaryActionDark = const Color(0xFF5741B0);
-        deepNavy = const Color(0xFF221C35);
-        steelBlue = const Color(0xFF31284B);
-        darkBorder = const Color(0xFF423763);
-        background = const Color(0xFFF4F2F8);
-        surface = const Color(0xFFFCFBFE);
-        surfaceVariant = const Color(0xFFEBE6F4);
-        surfaceHighlight = const Color(0xFFF2EFF9);
-        border = const Color(0xFFDCD5EA);
-        borderStrong = const Color(0xFFBEB3D6);
-        divider = const Color(0xFFE5DFEF);
-        textPrimary = const Color(0xFF1D182B);
-        textSecondary = const Color(0xFF5D5475);
-        textMuted = const Color(0xFF8A80A3);
-        textLight = const Color(0xFFF4F2F8);
-        textLightSecondary = const Color(0xFFC0B7D6);
+        deepNavy = const Color(0xFF22183A);
+        steelBlue = const Color(0xFF322452);
+        darkBorder = const Color(0xFF473570);
+        background = const Color(0xFFECE6F8);
+        surface = const Color(0xFFF7F4FC);
+        surfaceVariant = const Color(0xFFE2D9F3);
+        surfaceHighlight = const Color(0xFFEDE7F8);
+        border = const Color(0xFFCFC3E8);
+        borderStrong = const Color(0xFFB3A1D9);
+        divider = const Color(0xFFDCD2F0);
+        textPrimary = const Color(0xFF1D1530);
+        textSecondary = const Color(0xFF574B75);
+        textMuted = const Color(0xFF8478A3);
+        textLight = const Color(0xFFF5F2FC);
+        textLightSecondary = const Color(0xFFC4B8E0);
         break;
     }
   }

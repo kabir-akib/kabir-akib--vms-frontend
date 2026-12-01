@@ -36,6 +36,7 @@ class _AppShellState extends State<AppShell> {
   final DocumentService _documentService = DocumentService();
   final UserService _userService = UserService();
   int _selectedIndex = 0;
+  bool _isNavigatingToLogin = false;
 
   // Full navigation items with appropriate automotive icons
   static const List<_NavItem> _allNavItems = [
@@ -69,22 +70,35 @@ class _AppShellState extends State<AppShell> {
   void initState() {
     super.initState();
     _authService.addListener(_onAuthChanged);
+    ThemeController.instance.addListener(_onThemeChanged);
   }
 
   @override
   void dispose() {
     _authService.removeListener(_onAuthChanged);
+    ThemeController.instance.removeListener(_onThemeChanged);
     super.dispose();
   }
 
+  void _onThemeChanged() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
   void _onAuthChanged() {
-    if (!_authService.isAuthenticated && mounted) {
+    if (!_authService.isAuthenticated && mounted && !_isNavigatingToLogin) {
+      _isNavigatingToLogin = true;
       _vehicleService.clearSessionData();
       _dashboardService.clearSessionData();
       _driverService.clearSessionData();
       _documentService.clearSessionData();
       _userService.clearSessionData();
-      Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route) => false);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.login,
+        (route) => false,
+      );
     }
   }
 
@@ -110,17 +124,7 @@ class _AppShellState extends State<AppShell> {
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error, foregroundColor: Colors.white),
             onPressed: () {
               Navigator.pop(ctx);
-              _vehicleService.clearSessionData();
-              _dashboardService.clearSessionData();
-              _driverService.clearSessionData();
-              _documentService.clearSessionData();
-              _userService.clearSessionData();
               _authService.logout();
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                AppRoutes.login,
-                (route) => false,
-              );
             },
             child: const Text('Sign Out'),
           ),
@@ -132,15 +136,6 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     if (!_authService.isAuthenticated) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            AppRoutes.login,
-            (route) => false,
-          );
-        }
-      });
       return const Scaffold(body: SizedBox.shrink());
     }
 
