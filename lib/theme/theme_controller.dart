@@ -19,7 +19,7 @@ enum AppThemeMode {
     for (final mode in AppThemeMode.values) {
       if (mode.storageKey == key) return mode;
     }
-    return AppThemeMode.navyBlue;
+    return AppThemeMode.purple;
   }
 }
 
@@ -29,7 +29,7 @@ class ThemeController extends ChangeNotifier {
   static final ThemeController instance = ThemeController._();
 
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
-  AppThemeMode _currentMode = AppThemeMode.navyBlue;
+  AppThemeMode _currentMode = AppThemeMode.purple;
 
   ThemeController._();
 
@@ -44,7 +44,7 @@ class ThemeController extends ChangeNotifier {
       AppColors.applyTheme(mode);
       notifyListeners();
     } catch (_) {
-      _currentMode = AppThemeMode.navyBlue;
+      _currentMode = AppThemeMode.purple;
       AppColors.applyTheme(_currentMode);
     }
   }

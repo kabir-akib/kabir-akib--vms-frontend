@@ -164,16 +164,17 @@ class _LoginScreenState extends State<LoginScreen> {
     return exception.userMessage;
   }
 
-  // Fixed Navy Blue palette for Login Page
-  static const Color _navyDeep = Color(0xFF172633);
-  static const Color _navySteel = Color(0xFF243746);
-  static const Color _navyCard = Color(0xFF1A2B3A);
-  static const Color _navyInput = Color(0xFF13202B);
-  static const Color _navyBorder = Color(0xFF2E4557);
-  static const Color _teal = Color(0xFF168C91);
-  static const Color _tealHover = Color(0xFF1E9FA5);
-  static const Color _offWhite = Color(0xFFF3F6F8);
-  static const Color _mutedText = Color(0xFFA5B7C6);
+  // Corporate Automotive palette for Login Page
+  static const Color _navyDeep = Color(0xFF172838); // Midnight Navy
+  static const Color _navySteel = Color(0xFF293D50); // Slate Blue
+  static const Color _navyCard = Color(0xFF1D3042); // Layered Midnight/Slate
+  static const Color _navyInput = Color(0xFF142230); // Deep input surface
+  static const Color _navyBorder = Color(0xFF354D63); // Subtle slate border
+  static const Color _teal = Color(0xFF52799B); // Steel Blue (primary)
+  static const Color _tealHover = Color(0xFF668EB0); // Lighter Steel Blue
+  static const Color _offWhite = Color(0xFFE8EDF2); // Soft White
+  static const Color _mutedText = Color(0xFFA9C0D3); // Muted Silver Blue
+  static const Color _successGreen = Color(0xFF3C9875); // Success Green
 
   @override
   Widget build(BuildContext context) {
@@ -799,18 +800,18 @@ class _LoginScreenState extends State<LoginScreen> {
           if (isError)
             Icon(Icons.cloud_off_outlined, size: 18, color: AppColors.error)
           else if (isReady)
-            Icon(
+            const Icon(
               Icons.circle,
               size: 10,
-              color: AppColors.statusActiveDot,
+              color: _successGreen,
             )
           else
-            SizedBox(
+            const SizedBox(
               width: 16,
               height: 16,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: AppColors.primaryAction,
+                color: _tealHover,
               ),
             ),
           const SizedBox(width: 10),
@@ -822,8 +823,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 color: isError
                     ? AppColors.error
                     : isReady
-                        ? AppColors.statusActiveText
-                        : AppColors.textSecondary,
+                        ? _successGreen
+                        : _mutedText,
                 fontWeight: FontWeight.w600,
               ),
             ),
