@@ -328,9 +328,12 @@ class _AppShellState extends State<AppShell> {
             ),
           ],
           Expanded(
-            child: IndexedStack(
-              index: _selectedIndex,
-              children: screens,
+            child: KeyedSubtree(
+              key: ValueKey(ThemeController.instance.currentMode),
+              child: IndexedStack(
+                index: _selectedIndex,
+                children: screens,
+              ),
             ),
           ),
         ],

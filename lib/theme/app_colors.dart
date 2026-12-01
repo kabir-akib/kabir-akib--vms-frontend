@@ -81,21 +81,21 @@ class AppColors {
         primaryAction = const Color(0xFF1D6FA5);
         primaryActionHover = const Color(0xFF2582BF);
         primaryActionDark = const Color(0xFF155782);
-        deepNavy = const Color(0xFF2B3A4A);
-        steelBlue = const Color(0xFF394B5E);
-        darkBorder = const Color(0xFF4B6075);
-        background = const Color(0xFFEEF1F5);
-        surface = const Color(0xFFFAFBFD);
-        surfaceVariant = const Color(0xFFE5EAF0);
-        surfaceHighlight = const Color(0xFFF1F4F8);
-        border = const Color(0xFFD2DAE3);
-        borderStrong = const Color(0xFFB0BCC9);
-        divider = const Color(0xFFDDE3EB);
+        deepNavy = const Color(0xFFE9EEF4);
+        steelBlue = const Color(0xFFDCE4EE);
+        darkBorder = const Color(0xFFCBD5E1);
+        background = const Color(0xFFF4F6F9);
+        surface = const Color(0xFFFFFFFF);
+        surfaceVariant = const Color(0xFFE9EEF4);
+        surfaceHighlight = const Color(0xFFF1F5F9);
+        border = const Color(0xFFD6DEE8);
+        borderStrong = const Color(0xFFB4C1D0);
+        divider = const Color(0xFFE2E8F0);
         textPrimary = const Color(0xFF18222D);
         textSecondary = const Color(0xFF4F5E6E);
         textMuted = const Color(0xFF7B8A99);
-        textLight = const Color(0xFFF5F7FA);
-        textLightSecondary = const Color(0xFFB8C4D0);
+        textLight = const Color(0xFF18222D);
+        textLightSecondary = const Color(0xFF4F5E6E);
         break;
 
       case AppThemeMode.night:
