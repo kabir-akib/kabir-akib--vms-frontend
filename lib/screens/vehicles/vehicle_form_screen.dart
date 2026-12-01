@@ -240,13 +240,13 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.error_outline, color: AppColors.error, size: 20),
+          Icon(Icons.error_outline, color: AppColors.error, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Backend Validation / Request Error',
                   style: TextStyle(
                     fontSize: 13,
@@ -257,7 +257,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
                 const SizedBox(height: 4),
                 Text(
                   message,
-                  style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
+                  style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
                 ),
               ],
             ),
@@ -282,7 +282,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
                   color: AppColors.primaryAction.withValues(alpha: 0.25),
                 ),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.directions_car,
                 color: AppColors.primaryAction,
                 size: 26,
@@ -295,7 +295,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -304,7 +304,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       color: AppColors.textSecondary,
                     ),
@@ -515,7 +515,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
                       const SizedBox(width: 12),
                       Text(
                         status.description,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary,
                         ),
@@ -550,7 +550,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
             const SizedBox(width: 8),
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textPrimary,
@@ -561,7 +561,7 @@ class _VehicleFormScreenState extends State<VehicleFormScreen> {
         const SizedBox(height: 4),
         Text(
           description,
-          style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+          style: TextStyle(fontSize: 12, color: AppColors.textMuted),
         ),
       ],
     );

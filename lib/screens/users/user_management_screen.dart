@@ -117,7 +117,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
               _buildHeader(),
               const SizedBox(height: 20),
               if (_userService.isLoading)
-                const Center(child: Padding(
+                Center(child: Padding(
                   padding: EdgeInsets.all(40),
                   child: CircularProgressIndicator(color: AppColors.primaryAction, strokeWidth: 3)))
               else if (_userService.hasError)
@@ -139,11 +139,11 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('User Management',
+              Text('User Management',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textPrimary, letterSpacing: -0.4)),
               const SizedBox(height: 4),
               Text('${_userService.users.length} users registered',
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
             ],
           ),
         ),
@@ -172,7 +172,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(40),
-          child: const Column(
+          child: Column(
             children: [
               Icon(Icons.people_outline, size: 48, color: AppColors.textMuted),
               SizedBox(height: 12),
@@ -246,9 +246,9 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
         padding: const EdgeInsets.all(32),
         child: Column(
           children: [
-            const Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.error),
+            Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.error),
             const SizedBox(height: 12),
-            Text(message, style: const TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
+            Text(message, style: TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
             const SizedBox(height: 12),
             ElevatedButton.icon(onPressed: () => _userService.loadUsers(),
               icon: const Icon(Icons.refresh, size: 16), label: const Text('Retry')),

@@ -9,7 +9,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Verify that the login screen title and brand header render.
-    expect(find.text('Fleet Admin Sign In'), findsOneWidget);
+    expect(find.text('Sign In to Your Account'), findsOneWidget);
     expect(find.text('STARK GROUP'), findsOneWidget);
   });
 }

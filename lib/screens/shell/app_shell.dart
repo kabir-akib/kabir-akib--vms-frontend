@@ -7,6 +7,7 @@ import '../../services/document_service.dart';
 import '../../services/user_service.dart';
 import '../../services/vehicle_service.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/theme_controller.dart';
 import '../../widgets/responsive_builder.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../vehicles/vehicle_list_screen.dart';
@@ -92,14 +93,14 @@ class _AppShellState extends State<AppShell> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.logout, color: AppColors.error, size: 22),
             SizedBox(width: 10),
             Text('Sign Out', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.textPrimary)),
           ],
         ),
-        content: const Text(
+        content: Text(
           'Are you sure you want to end your Stark Group Fleet session?',
           style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
         ),
@@ -138,7 +139,7 @@ class _AppShellState extends State<AppShell> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.surface,
         elevation: 0,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -152,10 +153,10 @@ class _AppShellState extends State<AppShell> {
                 color: AppColors.deepNavy,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.directions_car_filled, color: AppColors.primaryAction, size: 20),
+              child: Icon(Icons.directions_car_filled, color: AppColors.primaryAction, size: 20),
             ),
             const SizedBox(width: 12),
-            const Column(
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -172,6 +173,50 @@ class _AppShellState extends State<AppShell> {
           ],
         ),
         actions: [
+          PopupMenuButton<AppThemeMode>(
+            tooltip: 'Switch Theme',
+            icon: Icon(
+              ThemeController.instance.currentMode.icon,
+              color: AppColors.textSecondary,
+            ),
+            onSelected: (mode) => ThemeController.instance.setTheme(mode),
+            itemBuilder: (context) => AppThemeMode.values.map((mode) {
+              final selected = ThemeController.instance.currentMode == mode;
+              return PopupMenuItem<AppThemeMode>(
+                value: mode,
+                child: Row(
+                  children: [
+                    Icon(
+                      mode.icon,
+                      size: 18,
+                      color: selected
+                          ? AppColors.primaryAction
+                          : AppColors.textSecondary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        mode.label,
+                        style: TextStyle(
+                          fontWeight:
+                              selected ? FontWeight.w700 : FontWeight.w500,
+                          color: selected
+                              ? AppColors.primaryAction
+                              : AppColors.textPrimary,
+                        ),
+                      ),
+                    ),
+                    if (selected)
+                      Icon(
+                        Icons.check,
+                        size: 16,
+                        color: AppColors.primaryAction,
+                      ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
@@ -183,7 +228,7 @@ class _AppShellState extends State<AppShell> {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppColors.statusActiveText.withValues(alpha: 0.25)),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
                       Icon(Icons.circle, size: 7, color: AppColors.statusActiveDot),
                       SizedBox(width: 6),
@@ -208,13 +253,13 @@ class _AppShellState extends State<AppShell> {
                         _authService.currentUser?.fullName.isNotEmpty == true
                             ? _authService.currentUser!.fullName
                             : 'Fleet Operations',
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                       ),
                       Text(
                         _authService.currentUser?.email.isNotEmpty == true
                             ? _authService.currentUser!.email
                             : 'admin@starkgroup.com',
-                        style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -222,7 +267,7 @@ class _AppShellState extends State<AppShell> {
                 const SizedBox(width: 12),
                 IconButton(
                   tooltip: 'Sign Out',
-                  icon: const Icon(Icons.logout, size: 20, color: AppColors.textSecondary),
+                  icon: Icon(Icons.logout, size: 20, color: AppColors.textSecondary),
                   onPressed: _handleLogout,
                 ),
               ],
@@ -235,7 +280,7 @@ class _AppShellState extends State<AppShell> {
         children: [
           if (isDesktop) ...[
             Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.deepNavy,
                 border: Border(right: BorderSide(color: AppColors.darkBorder, width: 1)),
               ),
@@ -245,7 +290,7 @@ class _AppShellState extends State<AppShell> {
                 onDestinationSelected: (idx) => setState(() => _selectedIndex = idx),
                 extended: true,
                 minExtendedWidth: 220,
-                leading: const Padding(
+                leading: Padding(
                   padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                   child: Row(
                     children: [
@@ -298,7 +343,7 @@ class _AppShellState extends State<AppShell> {
                     child: const Icon(Icons.directions_car_filled, color: Colors.white, size: 22),
                   ),
                   const SizedBox(width: 12),
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('STARK GROUP', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white)),
@@ -308,7 +353,7 @@ class _AppShellState extends State<AppShell> {
                 ],
               ),
             ),
-            const Divider(color: AppColors.darkBorder),
+            Divider(color: AppColors.darkBorder),
             ...navItems.asMap().entries.map((entry) {
               final idx = entry.key;
               final item = entry.value;
@@ -333,10 +378,10 @@ class _AppShellState extends State<AppShell> {
               );
             }),
             const Spacer(),
-            const Divider(color: AppColors.darkBorder),
+            Divider(color: AppColors.darkBorder),
             ListTile(
-              leading: const Icon(Icons.logout, color: AppColors.error),
-              title: const Text('Sign Out', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w600)),
+              leading: Icon(Icons.logout, color: AppColors.error),
+              title: Text('Sign Out', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 _handleLogout();

@@ -30,7 +30,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       listenable: _dashboardService,
       builder: (context, _) {
         if (_dashboardService.isLoading) {
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(color: AppColors.primaryAction, strokeWidth: 3),
           );
         }
@@ -73,7 +73,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
@@ -225,7 +225,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       children: [
         Icon(icon, size: 18, color: AppColors.textSecondary),
         const SizedBox(width: 8),
-        Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+        Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
       ],
     );
   }
@@ -273,7 +273,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               DataCell(Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.directions_car, size: 16, color: AppColors.textSecondary),
+                  Icon(Icons.directions_car, size: 16, color: AppColors.textSecondary),
                   const SizedBox(width: 6),
                   Text(alert.vehicleNumber, style: const TextStyle(fontWeight: FontWeight.w700, fontFamily: 'monospace')),
                 ],
@@ -327,9 +327,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off_outlined, size: 48, color: AppColors.error),
+            Icon(Icons.cloud_off_outlined, size: 48, color: AppColors.error),
             const SizedBox(height: 16),
-            Text(message, style: const TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
+            Text(message, style: TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
             const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: () => _dashboardService.loadDashboard(),

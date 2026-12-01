@@ -7,6 +7,7 @@ import 'package:vms_frontend/screens/auth/login_screen.dart';
 import 'package:vms_frontend/services/api_client.dart';
 import 'package:vms_frontend/services/api_exception.dart';
 import 'package:vms_frontend/services/auth_service.dart';
+import 'package:vms_frontend/services/health_service.dart';
 
 class InMemoryTokenStorage implements SecureTokenStorage {
   String? _token;
@@ -258,9 +259,16 @@ void main() {
         tokenStorage: InMemoryTokenStorage(),
       );
 
+      final healthService = HealthService(
+        client: MockClient((_) async => http.Response('{"status":"UP"}', 200)),
+      );
+
       await tester.pumpWidget(
         MaterialApp(
-          home: LoginScreen(authService: authService),
+          home: LoginScreen(
+            authService: authService,
+            healthService: healthService,
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -291,9 +299,16 @@ void main() {
         tokenStorage: InMemoryTokenStorage(),
       );
 
+      final healthService = HealthService(
+        client: MockClient((_) async => http.Response('{"status":"UP"}', 200)),
+      );
+
       await tester.pumpWidget(
         MaterialApp(
-          home: LoginScreen(authService: authService),
+          home: LoginScreen(
+            authService: authService,
+            healthService: healthService,
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -314,6 +329,7 @@ void main() {
         find.byType(TextFormField).at(1),
         'stark2026',
       );
+      await tester.ensureVisible(find.text('Sign In to Fleet Portal'));
       await tester.tap(find.text('Sign In to Fleet Portal'));
       await tester.pumpAndSettle();
 
@@ -353,11 +369,18 @@ void main() {
         tokenStorage: InMemoryTokenStorage(),
       );
 
+      final healthService = HealthService(
+        client: MockClient((_) async => http.Response('{"status":"UP"}', 200)),
+      );
+
       await tester.pumpWidget(
         MaterialApp(
           initialRoute: '/login',
           routes: {
-            '/login': (_) => LoginScreen(authService: authService),
+            '/login': (_) => LoginScreen(
+                  authService: authService,
+                  healthService: healthService,
+                ),
             '/': (_) => const Scaffold(body: Text('Fleet Shell Screen')),
           },
         ),
@@ -380,6 +403,7 @@ void main() {
         find.byType(TextFormField).at(1),
         'stark2026',
       );
+      await tester.ensureVisible(find.text('Sign In to Fleet Portal'));
       await tester.tap(find.text('Sign In to Fleet Portal'));
       await tester.pumpAndSettle();
 

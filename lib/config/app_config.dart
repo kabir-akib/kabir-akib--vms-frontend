@@ -12,6 +12,9 @@ class AppConfig {
     defaultValue: 'http://localhost:8080',
   );
 
+  /// Health check endpoint
+  static const String healthEndpoint = '/api/v1/health';
+
   /// Authentication endpoints
   static const String loginEndpoint = '/api/v1/auth/login';
   static const String logoutEndpoint = '/api/v1/auth/logout';

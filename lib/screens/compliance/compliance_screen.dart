@@ -35,7 +35,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> {
               _buildHeader(),
               const SizedBox(height: 20),
               if (_documentService.isLoading)
-                const Center(child: Padding(
+                Center(child: Padding(
                   padding: EdgeInsets.all(40),
                   child: CircularProgressIndicator(color: AppColors.primaryAction, strokeWidth: 3)))
               else if (_documentService.errorMessage != null)
@@ -61,11 +61,11 @@ class _ComplianceScreenState extends State<ComplianceScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Compliance Monitor',
+              Text('Compliance Monitor',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textPrimary, letterSpacing: -0.4)),
               const SizedBox(height: 4),
               Text('$expired expired · $expiringSoon expiring soon',
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
             ],
           ),
         ),
@@ -82,7 +82,7 @@ class _ComplianceScreenState extends State<ComplianceScreen> {
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(40),
-          child: const Column(
+          child: Column(
             children: [
               Icon(Icons.verified, size: 48, color: AppColors.statusActiveText),
               SizedBox(height: 12),
@@ -186,9 +186,9 @@ class _ComplianceScreenState extends State<ComplianceScreen> {
         padding: const EdgeInsets.all(32),
         child: Column(
           children: [
-            const Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.error),
+            Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.error),
             const SizedBox(height: 12),
-            Text(message, style: const TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
+            Text(message, style: TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
             const SizedBox(height: 12),
             ElevatedButton.icon(onPressed: () => _documentService.loadExpiryAlerts(),
               icon: const Icon(Icons.refresh, size: 16), label: const Text('Retry')),

@@ -1,64 +1,144 @@
 import 'package:flutter/material.dart';
+import 'theme_controller.dart';
 
 /// Central design tokens and color palette reflecting Stark Group's
-/// Professional Automotive + Hybrid Layered visual style.
-///
-/// Palette specification:
-/// - Deep Navy (#172633) for sidebar and dark surfaces.
-/// - Steel Blue (#243746) for secondary panels / header accents.
-/// - Automotive Teal (#168C91) for primary actions and highlights.
-/// - Emerald (#39A879) for successful and active states.
-/// - Warm Amber (#E2A84A) for warnings and maintenance.
-/// - Soft Red (#E56B70) for errors and expired states.
-/// - Off White (#F3F6F8) for the main content background.
+/// Professional Automotive + Hybrid Layered visual style across 4 themes.
 class AppColors {
   // Brand & Action Colors
-  static const Color primaryAction = Color(0xFF168C91); // Automotive Teal
-  static const Color primaryActionHover = Color(0xFF1E9FA5); // Slightly brighter teal
-  static const Color primaryActionDark = Color(0xFF116F73);
-  static const Color primary = primaryAction;
+  static Color primaryAction = const Color(0xFF168C91);
+  static Color primaryActionHover = const Color(0xFF1E9FA5);
+  static Color primaryActionDark = const Color(0xFF116F73);
+  static Color get primary => primaryAction;
 
   // Dark Surfacing & Panels (Sidebar, dark containers)
-  static const Color deepNavy = Color(0xFF172633); // Sidebar & primary dark container
-  static const Color steelBlue = Color(0xFF243746); // Secondary dark panels / cards
-  static const Color darkBorder = Color(0xFF2E4557);
+  static Color deepNavy = const Color(0xFF172633);
+  static Color steelBlue = const Color(0xFF243746);
+  static Color darkBorder = const Color(0xFF2E4557);
 
-  // Light Workspace & Hybrid Layered Surfacing
-  static const Color background = Color(0xFFF3F6F8); // Off White main content workspace
-  static const Color surface = Colors.white; // Pure white elevated card surfaces
-  static const Color surfaceVariant = Color(0xFFEBF0F4); // Crisp light slate container fill
-  static const Color surfaceHighlight = Color(0xFFF0F5F8); // Very light hover surface
-  static const Color border = Color(0xFFD6DFE6); // Light divider & card border
-  static const Color borderStrong = Color(0xFFB5C3CF); // Input & active borders
-  static const Color divider = Color(0xFFE2E9EF);
+  // Workspace & Hybrid Layered Surfacing
+  static Color background = const Color(0xFFF3F6F8);
+  static Color surface = Colors.white;
+  static Color surfaceVariant = const Color(0xFFEBF0F4);
+  static Color surfaceHighlight = const Color(0xFFF0F5F8);
+  static Color border = const Color(0xFFD6DFE6);
+  static Color borderStrong = const Color(0xFFB5C3CF);
+  static Color divider = const Color(0xFFE2E9EF);
 
-  // Typography - High contrast readability for both light workspace and dark sidebar
-  static const Color textPrimary = Color(0xFF111E29); // Dark slate for light workspace
-  static const Color textSecondary = Color(0xFF566A7A); // Cool slate body text
-  static const Color textMuted = Color(0xFF8699A8); // Hint text
-  static const Color textLight = Color(0xFFF1F5F8); // For deep navy / dark panels
-  static const Color textLightSecondary = Color(0xFFA5B7C6); // Muted for dark panels
+  // Typography
+  static Color textPrimary = const Color(0xFF111E29);
+  static Color textSecondary = const Color(0xFF566A7A);
+  static Color textMuted = const Color(0xFF8699A8);
+  static Color textLight = const Color(0xFFF1F5F8);
+  static Color textLightSecondary = const Color(0xFFA5B7C6);
 
   // Operational Status colors
-  static const Color statusActiveText = Color(0xFF39A879); // Emerald Green
-  static const Color statusActiveBg = Color(0x1F39A879); // Emerald 12% tint
-  static const Color statusActiveDot = Color(0xFF39A879);
+  static Color statusActiveText = const Color(0xFF39A879);
+  static Color statusActiveBg = const Color(0x1F39A879);
+  static Color statusActiveDot = const Color(0xFF39A879);
 
-  static const Color statusMaintenanceText = Color(0xFFE2A84A); // Warm Amber
-  static const Color statusMaintenanceBg = Color(0x22E2A84A); // Amber 13% tint
-  static const Color statusMaintenanceDot = Color(0xFFE2A84A);
+  static Color statusMaintenanceText = const Color(0xFFE2A84A);
+  static Color statusMaintenanceBg = const Color(0x22E2A84A);
+  static Color statusMaintenanceDot = const Color(0xFFE2A84A);
 
-  static const Color statusInactiveText = Color(0xFF728493); // Muted slate
-  static const Color statusInactiveBg = Color(0x1F728493);
-  static const Color statusInactiveDot = Color(0xFF90A1AF);
+  static Color statusInactiveText = const Color(0xFF728493);
+  static Color statusInactiveBg = const Color(0x1F728493);
+  static Color statusInactiveDot = const Color(0xFF90A1AF);
 
   // Alert & Destructive
-  static const Color error = Color(0xFFE56B70); // Soft Red
-  static const Color errorBg = Color(0x20E56B70); // Soft Red tint
-  static const Color warning = Color(0xFFE2A84A); // Warm Amber
+  static Color error = const Color(0xFFE56B70);
+  static Color errorBg = const Color(0x20E56B70);
+  static Color warning = const Color(0xFFE2A84A);
 
   // Backward compatibility alias
-  static const Color starkOrange = primaryAction;
-  static const Color starkOrangeHover = primaryActionHover;
-  static const Color starkOrangeSoft = Color(0x1A168C91);
+  static Color get starkOrange => primaryAction;
+  static Color get starkOrangeHover => primaryActionHover;
+  static Color get starkOrangeSoft => primaryAction.withValues(alpha: 0.1);
+
+  static void applyTheme(AppThemeMode mode) {
+    switch (mode) {
+      case AppThemeMode.navyBlue:
+        primaryAction = const Color(0xFF168C91);
+        primaryActionHover = const Color(0xFF1E9FA5);
+        primaryActionDark = const Color(0xFF116F73);
+        deepNavy = const Color(0xFF172633);
+        steelBlue = const Color(0xFF243746);
+        darkBorder = const Color(0xFF2E4557);
+        background = const Color(0xFFF3F6F8);
+        surface = Colors.white;
+        surfaceVariant = const Color(0xFFEBF0F4);
+        surfaceHighlight = const Color(0xFFF0F5F8);
+        border = const Color(0xFFD6DFE6);
+        borderStrong = const Color(0xFFB5C3CF);
+        divider = const Color(0xFFE2E9EF);
+        textPrimary = const Color(0xFF111E29);
+        textSecondary = const Color(0xFF566A7A);
+        textMuted = const Color(0xFF8699A8);
+        textLight = const Color(0xFFF1F5F8);
+        textLightSecondary = const Color(0xFFA5B7C6);
+        break;
+
+      case AppThemeMode.day:
+        primaryAction = const Color(0xFF1D6FA5);
+        primaryActionHover = const Color(0xFF2582BF);
+        primaryActionDark = const Color(0xFF155782);
+        deepNavy = const Color(0xFF2B3A4A);
+        steelBlue = const Color(0xFF394B5E);
+        darkBorder = const Color(0xFF4B6075);
+        background = const Color(0xFFEEF1F5);
+        surface = const Color(0xFFFAFBFD);
+        surfaceVariant = const Color(0xFFE5EAF0);
+        surfaceHighlight = const Color(0xFFF1F4F8);
+        border = const Color(0xFFD2DAE3);
+        borderStrong = const Color(0xFFB0BCC9);
+        divider = const Color(0xFFDDE3EB);
+        textPrimary = const Color(0xFF18222D);
+        textSecondary = const Color(0xFF4F5E6E);
+        textMuted = const Color(0xFF7B8A99);
+        textLight = const Color(0xFFF5F7FA);
+        textLightSecondary = const Color(0xFFB8C4D0);
+        break;
+
+      case AppThemeMode.night:
+        primaryAction = const Color(0xFF29A8AF);
+        primaryActionHover = const Color(0xFF37BCC3);
+        primaryActionDark = const Color(0xFF1D848A);
+        deepNavy = const Color(0xFF131920);
+        steelBlue = const Color(0xFF1D2631);
+        darkBorder = const Color(0xFF2A3644);
+        background = const Color(0xFF12161C);
+        surface = const Color(0xFF1B222C);
+        surfaceVariant = const Color(0xFF222B37);
+        surfaceHighlight = const Color(0xFF26303D);
+        border = const Color(0xFF2B3645);
+        borderStrong = const Color(0xFF3C4A5C);
+        divider = const Color(0xFF252F3D);
+        textPrimary = const Color(0xFFE6EDF3);
+        textSecondary = const Color(0xFF9FB0C0);
+        textMuted = const Color(0xFF708294);
+        textLight = const Color(0xFFF1F5F8);
+        textLightSecondary = const Color(0xFFA5B7C6);
+        break;
+
+      case AppThemeMode.purple:
+        primaryAction = const Color(0xFF6E56CF);
+        primaryActionHover = const Color(0xFF7E67DB);
+        primaryActionDark = const Color(0xFF5741B0);
+        deepNavy = const Color(0xFF221C35);
+        steelBlue = const Color(0xFF31284B);
+        darkBorder = const Color(0xFF423763);
+        background = const Color(0xFFF4F2F8);
+        surface = const Color(0xFFFCFBFE);
+        surfaceVariant = const Color(0xFFEBE6F4);
+        surfaceHighlight = const Color(0xFFF2EFF9);
+        border = const Color(0xFFDCD5EA);
+        borderStrong = const Color(0xFFBEB3D6);
+        divider = const Color(0xFFE5DFEF);
+        textPrimary = const Color(0xFF1D182B);
+        textSecondary = const Color(0xFF5D5475);
+        textMuted = const Color(0xFF8A80A3);
+        textLight = const Color(0xFFF4F2F8);
+        textLightSecondary = const Color(0xFFC0B7D6);
+        break;
+    }
+  }
 }

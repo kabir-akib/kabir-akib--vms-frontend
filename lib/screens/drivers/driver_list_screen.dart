@@ -42,7 +42,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
               _buildHeader(),
               const SizedBox(height: 20),
               if (_driverService.isLoading)
-                const Center(child: Padding(
+                Center(child: Padding(
                   padding: EdgeInsets.all(40),
                   child: CircularProgressIndicator(color: AppColors.primaryAction, strokeWidth: 3)))
               else if (_driverService.hasError)
@@ -67,11 +67,11 @@ class _DriverListScreenState extends State<DriverListScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Drivers & Assignments',
+              Text('Drivers & Assignments',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textPrimary, letterSpacing: -0.4)),
               const SizedBox(height: 4),
               Text('${_driverService.totalDrivers} drivers · ${_driverService.activeAssignments} active assignments',
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
             ],
           ),
         ),
@@ -101,7 +101,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
           padding: const EdgeInsets.all(40),
           child: Column(
             children: [
-              const Icon(Icons.people_outline, size: 48, color: AppColors.textMuted),
+              Icon(Icons.people_outline, size: 48, color: AppColors.textMuted),
               const SizedBox(height: 12),
               const Text('No Drivers Registered', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
@@ -145,7 +145,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
                 children: [
                   IconButton(icon: const Icon(Icons.edit_outlined, size: 18), tooltip: 'Edit',
                     onPressed: () => _showDriverDialog(d)),
-                  IconButton(icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.error), tooltip: 'Delete',
+                  IconButton(icon: Icon(Icons.delete_outline, size: 18, color: AppColors.error), tooltip: 'Delete',
                     onPressed: () => _confirmDeleteDriver(d)),
                 ],
               )),
@@ -157,14 +157,14 @@ class _DriverListScreenState extends State<DriverListScreen> {
   }
 
   Widget _buildLicenceExpiry(Driver d) {
-    if (d.licenceExpiryDate == null) return const Text('—', style: TextStyle(color: AppColors.textMuted));
+    if (d.licenceExpiryDate == null) return Text('—', style: TextStyle(color: AppColors.textMuted));
     final date = d.licenceExpiryDate!;
     final formatted = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     if (d.isLicenceExpired) {
-      return Text(formatted, style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.w700));
+      return Text(formatted, style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w700));
     }
     if (d.isLicenceExpiringSoon) {
-      return Text(formatted, style: const TextStyle(color: AppColors.statusMaintenanceText, fontWeight: FontWeight.w600));
+      return Text(formatted, style: TextStyle(color: AppColors.statusMaintenanceText, fontWeight: FontWeight.w600));
     }
     return Text(formatted);
   }
@@ -194,7 +194,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Row(
+            Row(
               children: [
                 Icon(Icons.link, size: 18, color: AppColors.textSecondary),
                 SizedBox(width: 8),
@@ -215,7 +215,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(32),
-              child: const Column(
+              child: Column(
                 children: [
                   Icon(Icons.link_off, size: 40, color: AppColors.textMuted),
                   SizedBox(height: 8),
@@ -249,7 +249,7 @@ class _DriverListScreenState extends State<DriverListScreen> {
                     DataCell(Text(a.endDate != null ? _formatDate(a.endDate) : '—')),
                     DataCell(_buildAssignmentStatusBadge(a.status)),
                     DataCell(a.isActive
-                      ? TextButton(onPressed: () => _confirmEndAssignment(a), child: const Text('End', style: TextStyle(color: AppColors.error)))
+                      ? TextButton(onPressed: () => _confirmEndAssignment(a), child: Text('End', style: TextStyle(color: AppColors.error)))
                       : const SizedBox.shrink()),
                   ]);
                 }).toList(),
@@ -526,9 +526,9 @@ class _DriverListScreenState extends State<DriverListScreen> {
         padding: const EdgeInsets.all(32),
         child: Column(
           children: [
-            const Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.error),
+            Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.error),
             const SizedBox(height: 12),
-            Text(message, style: const TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
+            Text(message, style: TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
             const SizedBox(height: 12),
             ElevatedButton.icon(onPressed: () => _driverService.loadDrivers(),
               icon: const Icon(Icons.refresh, size: 16), label: const Text('Retry')),

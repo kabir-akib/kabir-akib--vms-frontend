@@ -79,7 +79,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                     color: AppColors.errorBg,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.delete_outline, color: AppColors.error, size: 22),
+                  child: Icon(Icons.delete_outline, color: AppColors.error, size: 22),
                 ),
                 const SizedBox(width: 12),
                 const Text(
@@ -94,7 +94,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
               children: [
                 Text(
                   'Are you sure you want to remove vehicle ${vehicle.vehicleNumber} (${vehicle.displayName})?',
-                  style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
+                  style: TextStyle(fontSize: 14, color: AppColors.textPrimary),
                 ),
                 const SizedBox(height: 10),
                 Container(
@@ -106,7 +106,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.business_outlined, size: 16, color: AppColors.textSecondary),
+                      Icon(Icons.business_outlined, size: 16, color: AppColors.textSecondary),
                       const SizedBox(width: 8),
                       Text(
                         'Company: ${vehicle.company}',
@@ -116,7 +116,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'This action will call the backend API (DELETE /api/v1/vehicles/{id}) to permanently delete this asset.',
                   style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
@@ -164,7 +164,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                           if (ctx.mounted) Navigator.pop(ctx);
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
+                              SnackBar(
                                 content: Text('Delete failed: Unable to reach server.'),
                                 backgroundColor: AppColors.error,
                               ),
@@ -253,7 +253,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
             children: [
               Row(
                 children: [
-                  const Text(
+                  Text(
                     'Fleet Inventory',
                     style: TextStyle(
                       fontSize: 24,
@@ -272,7 +272,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                     ),
                     child: Text(
                       '${_vehicleService.totalVehicles} Registered',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: AppColors.primaryActionHover,
@@ -282,7 +282,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                 ],
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'Live fleet records integrated with Spring Boot REST service.',
                 style: TextStyle(
                   fontSize: 13,
@@ -529,12 +529,12 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(
+            CircularProgressIndicator(
               color: AppColors.primaryAction,
               strokeWidth: 3,
             ),
             const SizedBox(height: 20),
-            const Text(
+            Text(
               'Connecting to Spring Boot REST Service...',
               style: TextStyle(
                 fontSize: 16,
@@ -545,7 +545,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
             const SizedBox(height: 6),
             Text(
               'Querying ${AppConfig.baseUrl}${AppConfig.vehiclesEndpoint}',
-              style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+              style: TextStyle(fontSize: 12, color: AppColors.textMuted),
             ),
           ],
         ),
@@ -567,14 +567,14 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                 color: AppColors.errorBg,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.cloud_off_outlined,
                 size: 36,
                 color: AppColors.error,
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
+            Text(
               'Backend Communication Error',
               style: TextStyle(
                 fontSize: 18,
@@ -588,7 +588,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
               child: Text(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   color: AppColors.textSecondary,
                   height: 1.5,
@@ -605,7 +605,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
               ),
               child: Text(
                 'Target Backend Base URL: ${AppConfig.baseUrl}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'monospace',
                   fontSize: 12,
                   color: AppColors.textSecondary,
@@ -646,13 +646,13 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.border),
                 ),
-                child: const Center(
+                child: Center(
                   child: Icon(Icons.directions_car_filled_outlined,
                       size: 32, color: AppColors.textMuted),
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 'No Vehicles Found',
                 style: TextStyle(
                   fontSize: 18,
@@ -661,7 +661,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'No fleet records matched your query or filter criteria in the database. You can reset filters or register a new vehicle.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -749,7 +749,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                       ),
                       child: Text(
                         v.vehicleNumber,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'monospace',
                           fontWeight: FontWeight.w800,
                           fontSize: 13,
@@ -765,7 +765,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.apartment,
                           size: 16,
                           color: AppColors.textMuted,
@@ -773,7 +773,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                         const SizedBox(width: 8),
                         Text(
                           v.company,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
@@ -802,7 +802,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                           const SizedBox(width: 6),
                           Text(
                             v.type.label,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
@@ -817,7 +817,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                   DataCell(
                     Text(
                       v.brand,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),
@@ -828,7 +828,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                   DataCell(
                     Text(
                       v.model,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
@@ -851,7 +851,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(36, 36),
                               padding: const EdgeInsets.symmetric(horizontal: 10),
-                              side: const BorderSide(color: AppColors.borderStrong),
+                              side: BorderSide(color: AppColors.borderStrong),
                             ),
                             onPressed: () {
                               Navigator.pushNamed(context, AppRoutes.vehicleDetail, arguments: v.id);
@@ -873,7 +873,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(36, 36),
                               padding: const EdgeInsets.symmetric(horizontal: 10),
-                              side: const BorderSide(color: AppColors.borderStrong),
+                              side: BorderSide(color: AppColors.borderStrong),
                             ),
                             onPressed: () async {
                               final result = await Navigator.pushNamed(
@@ -930,18 +930,18 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
               children: [
                 Text(
                   'Showing ${vehicles.length} of ${_vehicleService.totalVehicles} registered fleet vehicles',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textMuted,
                   ),
                 ),
                 Row(
                   children: [
-                    const Icon(Icons.link, size: 14, color: AppColors.textMuted),
+                    Icon(Icons.link, size: 14, color: AppColors.textMuted),
                     const SizedBox(width: 6),
                     Text(
                       'Connected to: ${AppConfig.baseUrl}',
-                      style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                      style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                   ],
                 ),
@@ -976,7 +976,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                         ),
                         child: Text(
                           v.vehicleNumber,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'monospace',
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
@@ -990,7 +990,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                   const SizedBox(height: 12),
                   Text(
                     v.displayName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -999,11 +999,11 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(Icons.business_outlined, size: 14, color: AppColors.textMuted),
+                      Icon(Icons.business_outlined, size: 14, color: AppColors.textMuted),
                       const SizedBox(width: 6),
                       Text(
                         v.company,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: AppColors.textSecondary,
@@ -1019,7 +1019,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                         ),
                         child: Text(
                           v.type.label,
-                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                          style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                         ),
                       ),
                     ],

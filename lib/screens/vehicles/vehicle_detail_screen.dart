@@ -91,12 +91,12 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
         ) : null,
       ),
       body: _isLoading
-        ? const Center(child: CircularProgressIndicator(color: AppColors.primaryAction, strokeWidth: 3))
+        ? Center(child: CircularProgressIndicator(color: AppColors.primaryAction, strokeWidth: 3))
         : _error != null
           ? Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.error_outline, size: 48, color: AppColors.error),
+              Icon(Icons.error_outline, size: 48, color: AppColors.error),
               const SizedBox(height: 12),
-              Text(_error!, style: const TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
+              Text(_error!, style: TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
               const SizedBox(height: 12),
               ElevatedButton.icon(onPressed: _loadData, icon: const Icon(Icons.refresh, size: 16), label: const Text('Retry')),
             ]))
@@ -166,7 +166,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          SizedBox(width: 140, child: Text(label, style: const TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w600, fontSize: 13))),
+          SizedBox(width: 140, child: Text(label, style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w600, fontSize: 13))),
           Expanded(child: Text(value, style: const TextStyle(fontWeight: FontWeight.w500))),
         ],
       ),
@@ -195,7 +195,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
           const SizedBox(height: 12),
           if (_documents.isEmpty)
             Card(child: Container(width: double.infinity, padding: const EdgeInsets.all(32),
-              child: const Column(children: [
+              child: Column(children: [
                 Icon(Icons.folder_open, size: 40, color: AppColors.textMuted),
                 SizedBox(height: 8),
                 Text('No documents uploaded for this vehicle.', style: TextStyle(color: AppColors.textSecondary)),
@@ -221,7 +221,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
                     DataCell(Text(doc.formattedFileSize)),
                     DataCell(Text(doc.expiryDate != null ? _formatDate(doc.expiryDate!) : '—')),
                     DataCell(Text(doc.uploadDate != null ? _formatDate(doc.uploadDate!) : '—')),
-                    DataCell(IconButton(icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.error),
+                    DataCell(IconButton(icon: Icon(Icons.delete_outline, size: 18, color: AppColors.error),
                       onPressed: () => _confirmDeleteDoc(doc))),
                   ])).toList(),
                 ),
@@ -368,7 +368,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
           const SizedBox(height: 12),
           if (_maintenanceRecords.isEmpty)
             Card(child: Container(width: double.infinity, padding: const EdgeInsets.all(32),
-              child: const Column(children: [
+              child: Column(children: [
                 Icon(Icons.build_outlined, size: 40, color: AppColors.textMuted),
                 SizedBox(height: 8),
                 Text('No maintenance records for this vehicle.', style: TextStyle(color: AppColors.textSecondary)),
@@ -396,7 +396,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
                     DataCell(Text(m.notes ?? '—', maxLines: 1, overflow: TextOverflow.ellipsis)),
                     DataCell(Row(mainAxisSize: MainAxisSize.min, children: [
                       IconButton(icon: const Icon(Icons.edit_outlined, size: 18), onPressed: () => _showMaintenanceDialog(m)),
-                      IconButton(icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.error),
+                      IconButton(icon: Icon(Icons.delete_outline, size: 18, color: AppColors.error),
                         onPressed: () => _confirmDeleteMaintenance(m)),
                     ])),
                   ])).toList(),
@@ -410,7 +410,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    const Icon(Icons.attach_money, size: 20, color: AppColors.statusActiveText),
+                    Icon(Icons.attach_money, size: 20, color: AppColors.statusActiveText),
                     const SizedBox(width: 8),
                     Text('Total Maintenance Cost: BDT ${_maintenanceRecords.fold<double>(0, (sum, m) => sum + m.cost).toStringAsFixed(2)}',
                       style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
@@ -568,7 +568,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> with SingleTi
           const SizedBox(height: 12),
           if (_assignments.isEmpty)
             Card(child: Container(width: double.infinity, padding: const EdgeInsets.all(32),
-              child: const Column(children: [
+              child: Column(children: [
                 Icon(Icons.person_off, size: 40, color: AppColors.textMuted),
                 SizedBox(height: 8),
                 Text('No driver assignments for this vehicle.', style: TextStyle(color: AppColors.textSecondary)),

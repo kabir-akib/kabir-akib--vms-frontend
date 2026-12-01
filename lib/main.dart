@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'routing/app_routes.dart';
 import 'theme/app_theme.dart';
+import 'theme/theme_controller.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ThemeController.instance.loadTheme();
   runApp(const VmsApp());
 }
 
@@ -13,12 +15,17 @@ class VmsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Stark Group - Vehicle Management System',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      initialRoute: AppRoutes.login,
-      onGenerateRoute: AppRoutes.onGenerateRoute,
+    return AnimatedBuilder(
+      animation: ThemeController.instance,
+      builder: (context, _) {
+        return MaterialApp(
+          title: 'Stark Group - Vehicle Management System',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.themeFor(ThemeController.instance.currentMode),
+          initialRoute: AppRoutes.login,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        );
+      },
     );
   }
 }
